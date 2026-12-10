@@ -1,3 +1,3 @@
 # Imperial Palace Atlas
 
-[Read the English section of the bilingual README](README.md#english).
+[Read the bilingual README. English follows Chinese throughout.](README.md)
