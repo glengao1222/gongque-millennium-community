@@ -881,9 +881,33 @@ function placeOuterCity(city, parser, clipping, origin, scale, [west,east,north,
   });
 }
 
+async function loadPalaceExterior(loader,config) {
+  if (!config.parts) return loader.loadAsync('./assets/'+config.glb);
+  const model=new Uint8Array(config.byteLength);
+  const partSize=12*1024*1024;
+  let next=0, received=0;
+  await Promise.all(Array.from({length:4},async()=>{
+    while (next<config.parts.length) {
+      const index=next++;
+      const response=await fetch('./assets/'+config.parts[index]+'?v=0.22.22');
+      if (!response.ok) throw new Error('Cannot load palace model part '+index);
+      const data=new Uint8Array(await response.arrayBuffer());
+      const offset=index*partSize;
+      if(data.byteLength!==Math.min(partSize,model.byteLength-offset)) {
+        throw new Error('Incomplete palace model part '+index);
+      }
+      model.set(data,offset);
+      received+=data.byteLength;
+      status.textContent=`正在下载故宫外景… ${Math.round(received/model.length*100)}%`;
+    }
+  }));
+  status.textContent='正在解析故宫外景…';
+  return loader.parseAsync(model.buffer,'./assets/');
+}
+
 async function load() {
   status.textContent = '正在加载完整的故宫外景…';
-  const response = await fetch('./assets/forbidden-city-model.json?v=0.22.21');
+  const response = await fetch('./assets/forbidden-city-model.json?v=0.22.22');
   if (!response.ok) throw new Error('Cannot load Forbidden City model manifest');
   const config = await response.json();
   const landscape=await (await fetch('./assets/forbidden-city-landscape.json')).json();
@@ -913,7 +937,7 @@ async function load() {
   } else {
     const loader=await createPalaceModelLoader();
     const [{scene:source,parser},{scene:periphery,parser:outerParser}]=await Promise.all([
-    loader.loadAsync('./assets/'+config.glb),
+    loadPalaceExterior(loader,config),
     loader.loadAsync('./assets/forbidden-city-outer-city.glb'),
   ]);
     outerCity=periphery;

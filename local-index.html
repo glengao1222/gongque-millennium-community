@@ -100,7 +100,7 @@
   if (location.pathname.endsWith('/') && !location.search && !location.hash) {
     location.replace('atlas.html');
   } else if (new URLSearchParams(location.search).get('palace') === 'forbidden-city') {
-    import('./forbidden-city.js?v=0.22.21');
+    import('./forbidden-city.js?v=0.22.22');
   } else {
     import('./app.js?v=0.22.0');
   }

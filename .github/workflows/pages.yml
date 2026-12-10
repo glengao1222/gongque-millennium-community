@@ -30,6 +30,23 @@ jobs:
           cp assets/*.json assets/*.webp _site/assets/
           gh release download v0.22.22 --dir _site/assets
           (cd _site/assets && sha256sum --check ../../assets/full-release.sha256)
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          folder = Path('_site/assets')
+          manifest = folder / 'forbidden-city-model.json'
+          config = json.loads(manifest.read_text())
+          model = folder / config['glb']
+          config['parts'] = []
+          with model.open('rb') as source:
+              while block := source.read(12 * 1024 * 1024):
+                  name = f"{model.stem}.part-{len(config['parts']):02d}.bin"
+                  (folder / name).write_bytes(block)
+                  config['parts'].append(name)
+          config['byteLength'] = model.stat().st_size
+          model.unlink()
+          manifest.write_text(json.dumps(config))
+          PYTHON
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
