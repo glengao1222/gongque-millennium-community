@@ -49,19 +49,38 @@ jobs:
           manifest.write_text(json.dumps(config))
           PYTHON
       - uses: actions/upload-pages-artifact@v4
+        id: upload
         with:
           path: _site
-      - name: Wait for the Pages artifact to be indexed
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          for attempt in $(seq 1 24); do
-            count=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' || true)
-            if [ "$count" = 1 ]; then exit 0; fi
-            sleep 5
-          done
-          echo "Pages artifact is not visible to the Actions API" >&2
-          exit 1
-      - uses: actions/deploy-pages@v4
+      - uses: actions/github-script@v7
         id: deployment
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const repo = context.repo;
+            let artifactId = Number(process.env.ARTIFACT_ID);
+            for (let i = 0; !artifactId && i < 20; i++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                ...repo, run_id: context.runId, name: 'github-pages'
+              });
+              artifactId = data.artifacts.find(a => !a.expired)?.id;
+              if (!artifactId) await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            if (!artifactId) throw new Error('The Pages artifact was not found.');
+            const oidcToken = await core.getIDToken();
+            const { data: deployment } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              ...repo, artifact_id: artifactId, pages_build_version: context.sha,
+              oidc_token: oidcToken
+            });
+            core.setOutput('page_url', deployment.page_url);
+            const statusUrl = deployment.status_url;
+            for (let i = 0; i < 90; i++) {
+              const { data } = await github.request(statusUrl);
+              if (data.status === 'succeed') return;
+              if (['deployment_failed','deployment_cancelled','deployment_lost','failed'].includes(data.status)) {
+                throw new Error('Pages deployment: ' + data.status);
+              }
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('Timed out waiting for Pages deployment.');
