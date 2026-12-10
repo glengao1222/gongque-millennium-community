@@ -34,7 +34,7 @@ const events=[
  {year:664,label:'二圣临朝',place:1,person:'武则天 · 自内廷走向朝政',story:'唐高宗时期，武后逐渐参与朝政，史称高宗与武后为「二圣」。含元殿在这里用作大明宫朝政的空间入口，不把某场具体听政活动落到该殿。',source:heritage},
  {year:713,label:'开元之初',place:2}
 ];
-let current=1,era=1,light='night',season='spring',timer=null,scene,walkStep=-1,walkOpener=null;
+let current=1,era=1,light=new URLSearchParams(location.search).has('community')?'day':'night',season='spring',timer=null,scene,walkStep=-1,walkOpener=null;
 const placeDetails=[{step:6,label:"近看丹凤门门道"},{step:3,label:"进入含元殿"},{step:7,label:"走到太液池木廊"},{step:8,label:"近看宣政殿"},{step:9,label:"近看紫宸殿"},{step:10,label:"近看麟德殿"},{step:11,label:"近看玄武门"},{step:12,label:"近看重玄门"},{step:13,label:"近看右银台门"},{step:19},{step:20},{step:21},{step:25},{step:27},{step:29},{step:31}];
 const detailStepsByPlace = [[6],[3,4,5],[7],[8,17],[9,18],[10,16],[11],[12],[13],[19,22],[20,23],[21,24],[25,26],[27,28],[29,30],[31,32,33]];
 const detailButtons = $$('[data-detail]');

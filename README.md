@@ -2,13 +2,17 @@
 
 一部可以走进去的中国宫苑图册。从秦阿房宫到清圆明园，用地图、纪年和三维步行讲述七处宫苑。现在已制作大明宫与故宫，欢迎一起考据、建模和完善导览。
 
-Imperial Palace Atlas is a walkable 3D atlas of seven Chinese palace sites, from Epang Palace to the Old Summer Palace. The public preview includes a map, a timeline, and three interactive Forbidden City interiors.
+Imperial Palace Atlas is a walkable 3D atlas of seven Chinese palace sites, from Epang Palace to the Old Summer Palace. The public edition lets you explore interactive versions of Daming Palace and the Forbidden City, including a continuous walk through Taihe Gate and three interior studies.
 
-[在线参观](https://glengao1222.github.io/gongque-millennium-community/) · [v0.1.0 社区预览](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.1.0) · [反馈与协作](https://github.com/glengao1222/gongque-millennium-community/issues)
+[在线参观](https://glengao1222.github.io/gongque-millennium-community/) · [版本记录](https://github.com/glengao1222/gongque-millennium-community/releases) · [反馈与协作](https://github.com/glengao1222/gongque-millennium-community/issues)
 
-[Visit the atlas](https://glengao1222.github.io/gongque-millennium-community/) · [Community Preview v0.1.0](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.1.0) · [Contribute](https://github.com/glengao1222/gongque-millennium-community/issues)
+[Visit the atlas](https://glengao1222.github.io/gongque-millennium-community/) · [Releases](https://github.com/glengao1222/gongque-millennium-community/releases) · [Contribute](https://github.com/glengao1222/gongque-millennium-community/issues)
 
 ![《宫阙千年》七卷地图和时间轴](docs/media/atlas.jpg)
+
+**直接游览** · [大明宫](https://glengao1222.github.io/gongque-millennium-community/local-index.html?community=1) · [故宫](https://glengao1222.github.io/gongque-millennium-community/local-index.html?palace=forbidden-city&community=1)
+
+**Play in your browser** · [Daming Palace](https://glengao1222.github.io/gongque-millennium-community/local-index.html?community=1) · [Forbidden City](https://glengao1222.github.io/gongque-millennium-community/local-index.html?palace=forbidden-city&community=1)
 
 ## 两卷总览 · Palace overviews
 
@@ -16,9 +20,9 @@ Imperial Palace Atlas is a walkable 3D atlas of seven Chinese palace sites, from
 | --- | --- |
 | ![大明宫宫苑总览示意图](docs/media/daming-overview.jpg) | ![故宫宫苑总览示意图](docs/media/forbidden-overview.jpg) |
 
-两张图为宫苑布局示意。宫城内景可在公开作品页交互体验。
+两座宫城均可在公开站操作。外景使用几何示意模型，保留总览、选站、昼夜与导览。故宫的「中轴步行」可穿过太和门，再从太和殿前进入室内。
 
-These diagrams show the palace layouts. Visit the public atlas to explore the interactive interiors.
+Both palace chapters are playable. The exterior models are schematic and support navigation, site selection, lighting, and tours. In the Forbidden City, walk the central axis through Taihe Gate and enter the Hall of Supreme Harmony.
 
 ## 七秒看三处内景 · Interior tour
 
@@ -47,9 +51,9 @@ Start a static server from the repository root.
 python3 -m http.server 8178 --bind 127.0.0.1
 ```
 
-打开 [七卷首页](http://127.0.0.1:8178/atlas.html)。可从地图进入公开室内样板。具备本地素材时，可用 [完整开发入口](http://127.0.0.1:8178/local-index.html) 启动大明宫，或用 [故宫开发入口](http://127.0.0.1:8178/forbidden-city.html) 启动故宫。建议使用桌面浏览器查看三维场景。公开版保留七卷地图和三个原创室内样板，可直接运行。完整宫城导览依赖另行取得授权的模型。
+打开 [七卷首页](http://127.0.0.1:8178/atlas.html)。可从地图进入公开室内样板。具备本地素材时，可用 [完整开发入口](http://127.0.0.1:8178/local-index.html) 启动大明宫，或用 [故宫开发入口](http://127.0.0.1:8178/forbidden-city.html) 启动故宫。建议使用桌面浏览器查看三维场景。公开版可直接游览两座宫城及其示意场景。详细外景的开发模式依赖另行取得授权的模型。
 
-Open [the atlas](http://127.0.0.1:8178/). The map and interior studies run with the included assets. Full exterior scenes require model files with appropriate permissions.
+Open [the atlas](http://127.0.0.1:8178/). Both public tours run with the included assets. Detailed exterior models for the development mode require appropriate permissions.
 
 ## 一起制作 · Contribute
 

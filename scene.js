@@ -2536,6 +2536,10 @@ if(walkIndex>=0){
    };
    return assemblyViewer;
  }
- void loadPalaceExterior();
+ if (new URLSearchParams(location.search).has('community')) {
+   exteriorLoad='ready';
+   constructionButton.disabled=false;
+   exteriorStatus.hidden=true;
+ } else void loadPalaceExterior();
  return {construction,walk,canTravel,travelTo,toggleTravel,zoomBy,reset,fullPlan,focus,locateFoundation,pan,environment,hasExteriorAnchor:i=>exteriorAnchors.has(i),era:i=>{phase=i;showHanyuan();rear.visible=i>0;lake.visible=i>0;gate.visible=i>0;palaceWalls.visible=i>0;sun.shadow.needsUpdate=true;},snapshot:()=>({hanyuanDisplayScale,yanyingRoofWidth,hanyuanPlatformSize,hanyuanExteriorSize,lindeFrontSpan:lindeFrontModelWidth*linde.scale.x*metresPerWorldUnit,exteriorLoad,roadSections,treeScale:.5,reconstructedHalls:foundationModels.children.filter(model=>model.children.some(part=>part.layers.isEnabled(exteriorLayer))).length,solidRoofParts,mixedRoofParts,exteriorRoute:walkIndex>=0&&wholeExterior&&exteriorStops.has(walkIndex),exteriorCasters,exteriorLanterns:night?exteriorLamps.userData.count??0:0,addedLanterns,roundLanterns:addedLanterns-200,exteriorDoorPairs,activeDoorLights:doorLightRig.filter(lamp=>lamp.intensity>0).length,overviewDoorLights:overviewDoorLights.filter(lamp=>lamp.intensity>0).length,addedExteriorTrees,newGroveTrees,annotatedDoorPairs,annotatedPathLamps,exteriorTrees:exteriorTreeCount,hanyuanImported:Boolean(hanyuanExterior&&phase>0&&walkIndex<0),hanyuanProcedural:great.visible,addedGardenTrees,foundationModels:foundationModels.visible,foundation:foundationAnchor?.toArray(),travel:travel&&{paused:travel.paused,position:travel.position,to:travel.to,road:travel.road,speed:travel.speed,length:travel.length,centeredWaypoints:travel.centeredWaypoints},overhead,walkIndex,walkSettled,walkYaw,walkPitch,walkZoom,snowCoverage:snowAmount.value,clearSky:s.background===clearSky,eye:walkEye.toArray(),zoom,x:look.x,z:look.z,phase,night,season,triangles:r.info.render.triangles,renderedFrames,construction:assemblyViewer?.snapshot()})};
 }

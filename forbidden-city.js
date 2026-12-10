@@ -1,3 +1,4 @@
+import {createCommunityPalace} from './community-palace.js';
 import { palaceHistories } from './forbidden-city-history.js?v=0.22.21';
 import { hideClosedTaiheDoor, addOpenTaiheLeaves, clearOuterLanding } from './forbidden-city-passage.js?v=0.22.21';
 import { palaceInteriors, createPalaceInterior } from './forbidden-city-interiors.js?v=0.22.21';
@@ -12,12 +13,13 @@ import * as T from './vendor/three.module.js';
 import { createPalaceModelLoader } from './palace-model-loader.js';
 
 const $ = selector => document.querySelector(selector);
+const community=new URLSearchParams(location.search).has('community');
 const map = $('#map');
 const status = $('#exterior-status');
 const snow=createPalaceSnow();
 document.body.classList.add('forbidden-city');
 const otherChapter=$('.chapter-switch');
-otherChapter.href='index.html?v=0.22.0';
+otherChapter.href=community?'local-index.html?community=1':'local-index.html?v=0.22.0';
 otherChapter.textContent='赴大明宫 ↗';
 const sites = [
   ['meridian','午门','紫禁城南门，正楼和两翼阙楼围合南向门庭。'],
@@ -56,7 +58,7 @@ $('.edition').innerHTML = '卷六 <i></i> 明清 · 北京';
 $('.map-title span').textContent = '06 / 明清宫城';
 $('.map-title h1').textContent = '故宫';
 $('.map-title small').textContent = 'FORBIDDEN CITY';
-$('.map-tip span').textContent = '／ 故宫4.glb · v0.22.21';
+$('.map-tip span').textContent = community?'／ 公开示意复原':'／ 故宫4.glb · v0.22.21';
 $('#map-gesture').textContent = '拖动平移 · 滚轮缩放';
 $('#plus').textContent = '↑';
 $('#minus').textContent = '↓';
@@ -77,6 +79,7 @@ $('.detail-grid-other').remove();
 const notes = $('#notes');
 notes.querySelector('h2').textContent = '故宫复原说明';
 notes.querySelectorAll('p')[1].textContent = '外景采用完整的《故宫4.glb》模型。总览默认取景到护城河，宫外沿用《故宫1.glb》的街区与建筑几何，铺地和护城河水面为展示补面。纪年从元大都时期的背景讲到故宫博物院开院。不同纪年共用这一份清代风貌外景。';
+if (community) notes.querySelectorAll('p')[1].textContent='外景为公开版几何示意，沿用现有站点、纪年、步行和室内导览。';
 notes.querySelector('a').href = historySource;
 notes.querySelector('a').textContent = '故宫博物院 · 紫禁城六百年 ↗';
 $('#about').onclick = () => notes.showModal();
@@ -342,7 +345,7 @@ function select(index) {
   interiorEntry.hidden=!interiorSpec;
   interiorEntry.textContent=interiorSpec?.label??'';
   const plaque=hallPlaques[sites[index][0]];
-  plaqueButton.hidden=!plaque;
+  plaqueButton.hidden=community||!plaque;
   plaqueCaption.hidden=!plaque;
   plaqueCaption.textContent=plaque
     ? `外檐「${plaque.name}」${plaque.dragons?` · ${plaque.dragons===4?'四龙':'九龙'}斗匾`:''}${plaque.inside?` · 殿内题「${plaque.inside}」`:''}`
@@ -884,11 +887,6 @@ async function load() {
   if (!response.ok) throw new Error('Cannot load Forbidden City model manifest');
   const config = await response.json();
   const landscape=await (await fetch('./assets/forbidden-city-landscape.json')).json();
-  const loader=await createPalaceModelLoader();
-  const [{scene:source,parser},{scene:outerCity,parser:outerParser}]=await Promise.all([
-    loader.loadAsync('./assets/'+config.glb),
-    loader.loadAsync('./assets/forbidden-city-outer-city.glb'),
-  ]);
   const origin=new T.Vector3(...config.origin);
   const [west,east,north,south]=config.moat;
   const margin=28;
@@ -899,7 +897,6 @@ async function load() {
     new T.Plane(new T.Vector3(0,0,-1),(south+margin-origin.z)*config.scale)
   ];
   displayBase=createPalaceGround(scene,config.moat,origin,config.scale,snow.apply);
-  const {model,count}=await buildInstances(source,parser,clipping,displayBase.brick);
   anchors=Object.fromEntries(Object.entries(config.anchors).map(([id,coords]) =>
     [id,new T.Vector3(...coords).sub(origin).multiplyScalar(config.scale)]
   ));
@@ -909,7 +906,20 @@ async function load() {
   for (const [id,{position}] of Object.entries(hallPlaques)) {
     if (!anchors[id]) anchors[id]=new T.Vector3(...position).add(new T.Vector3(0,.7,0));
   }
-  placeOuterCity(outerCity, outerParser, clipping, origin, config.scale, config.moat, margin);
+  let model, outerCity, count;
+  if (community) {
+    model=createCommunityPalace(anchors,snow);
+    count=model.children.length;
+  } else {
+    const loader=await createPalaceModelLoader();
+    const [{scene:source,parser},{scene:periphery,parser:outerParser}]=await Promise.all([
+    loader.loadAsync('./assets/'+config.glb),
+    loader.loadAsync('./assets/forbidden-city-outer-city.glb'),
+  ]);
+    outerCity=periphery;
+    ({model,count}=await buildInstances(source,parser,clipping,displayBase.brick));
+    placeOuterCity(outerCity,outerParser,clipping,origin,config.scale,config.moat,margin);
+  }
   renderer=new T.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
   renderer.localClippingEnabled=true;
@@ -924,18 +934,21 @@ async function load() {
   lighting();
   map.dataset.treeCount=String(environment.trees);
   map.dataset.lampCount=String(environment.lamps);
-  scene.add(model,outerCity);
+  scene.add(model);
+  if (outerCity) scene.add(outerCity);
   addOpenTaiheLeaves(scene);
-  const sidePlaqueIds=new Set(sites.filter((_,i)=>siteGroups[i]!=='axis').map(([id])=>id));
-  plaqueDisplay=mountHallPlaques(scene,model,sidePlaqueIds);
-  plaqueDisplay.hideSidePlaques();
+  if (!community) {
+    const sidePlaqueIds=new Set(sites.filter((_,i)=>siteGroups[i]!=='axis').map(([id])=>id));
+    plaqueDisplay=mountHallPlaques(scene,model,sidePlaqueIds);
+    plaqueDisplay.hideSidePlaques();
+  }
   const initial=sites.findIndex(([id]) => '#'+id===location.hash);
   if (initial>=0) showDetail(initial);
   resize();
   draw();
   map.removeAttribute('data-scene-loading');
   walkEntry.disabled=false;
-  map.dataset.modelSource='forbidden-city-4';
+  map.dataset.modelSource=community?'community':'forbidden-city-4';
   map.dataset.instanceCount=String(count);
   status.hidden=true;
 }
