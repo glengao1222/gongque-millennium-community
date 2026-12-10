@@ -1,0 +1,37 @@
+name: Deploy full palace atlas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble the complete atlas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p _site/assets
+          cp ./*.html ./*.css ./*.js seal.svg _site/
+          cp -R vendor docs _site/
+          cp assets/*.json assets/*.webp _site/assets/
+          gh release download v0.22.22 --dir _site/assets
+          (cd _site/assets && sha256sum --check ../../assets/full-release.sha256)
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -10,19 +10,19 @@ Imperial Palace Atlas is a walkable 3D atlas of seven Chinese palace sites, from
 
 ![《宫阙千年》七卷地图和时间轴](docs/media/atlas.jpg)
 
-**直接游览** · [大明宫](https://glengao1222.github.io/gongque-millennium-community/local-index.html?community=1) · [故宫](https://glengao1222.github.io/gongque-millennium-community/local-index.html?palace=forbidden-city&community=1)
+**直接游览** · [大明宫](https://glengao1222.github.io/gongque-millennium-community/local-index.html?v=0.22.0) · [故宫](https://glengao1222.github.io/gongque-millennium-community/forbidden-city.html)
 
-**Play in your browser** · [Daming Palace](https://glengao1222.github.io/gongque-millennium-community/local-index.html?community=1) · [Forbidden City](https://glengao1222.github.io/gongque-millennium-community/local-index.html?palace=forbidden-city&community=1)
+**Play in your browser** · [Daming Palace](https://glengao1222.github.io/gongque-millennium-community/local-index.html?v=0.22.0) · [Forbidden City](https://glengao1222.github.io/gongque-millennium-community/forbidden-city.html)
 
 ## 两卷总览 · Palace overviews
 
 | 大明宫 · Daming Palace | 故宫 · Forbidden City |
 | --- | --- |
-| ![大明宫宫苑总览示意图](docs/media/daming-overview.jpg) | ![故宫宫苑总览示意图](docs/media/forbidden-overview.jpg) |
+| ![大明宫完整外景总览](docs/media/daming-overview.jpg) | ![故宫完整外景总览](docs/media/forbidden-overview.jpg) |
 
-两座宫城均可在公开站操作。外景使用几何示意模型，保留总览、选站、昼夜与导览。故宫的「中轴步行」可穿过太和门，再从太和殿前进入室内。
+上图为当前完整制作版的两张全宫总览。在线可切换昼夜与四季、查看布局、选站、沿路线步行并进入已完成的室内。
 
-Both palace chapters are playable. The exterior models are schematic and support navigation, site selection, lighting, and tours. In the Forbidden City, walk the central axis through Taihe Gate and enter the Hall of Supreme Harmony.
+The screenshots show the complete exterior scenes of both playable chapters. Switch between day and night, change seasons, select sites, walk routes, and explore available interiors.
 
 ## 七秒看三处内景 · Interior tour
 
@@ -51,9 +51,9 @@ Start a static server from the repository root.
 python3 -m http.server 8178 --bind 127.0.0.1
 ```
 
-打开 [七卷首页](http://127.0.0.1:8178/atlas.html)。可从地图进入公开室内样板。具备本地素材时，可用 [完整开发入口](http://127.0.0.1:8178/local-index.html) 启动大明宫，或用 [故宫开发入口](http://127.0.0.1:8178/forbidden-city.html) 启动故宫。建议使用桌面浏览器查看三维场景。公开版可直接游览两座宫城及其示意场景。详细外景的开发模式依赖另行取得授权的模型。
+打开 [七卷首页](http://127.0.0.1:8178/atlas.html)。可从地图进入公开室内样板。具备本地素材时，可用 [完整开发入口](http://127.0.0.1:8178/local-index.html) 启动大明宫，或用 [故宫开发入口](http://127.0.0.1:8178/forbidden-city.html) 启动故宫。建议使用桌面浏览器查看三维场景。完整场景资源在 [v0.22.22 Release](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.22.22)。本地运行时将 Release 中的场景文件放入 `assets/`。
 
-Open [the atlas](http://127.0.0.1:8178/). Both public tours run with the included assets. Detailed exterior models for the development mode require appropriate permissions.
+Open [the atlas](http://127.0.0.1:8178/). For full local gameplay, download the scene files from the [v0.22.22 release](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.22.22) and place them in `assets/`.
 
 ## 一起制作 · Contribute
 
