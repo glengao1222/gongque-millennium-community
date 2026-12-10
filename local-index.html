@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161c17"><title>宫阙千年 · 唐大明宫</title><link rel="icon" href="seal.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=0.22.21"></head>
+<body><header><a class="brand" href="atlas.html" aria-label="宫阙千年 · 返回宫苑时间轴"><b>宮</b><span>宫阙千年<small>IMPERIAL PALACE ATLAS</small></span></a><div class="edition">卷三 <i></i> 唐 · 长安</div><div class="header-actions"><a class="chapter-switch" href="forbidden-city.html">赴故宫 ↗</a><button id="life-open" type="button">宫中起居</button><button id="about" type="button">复原说明 ↗</button></div></header>
+<main><section id="map" data-scene-loading aria-label="可探索三维宫苑" tabindex="0"><div id="scene"></div><p id="exterior-status" role="status">正在加载新版宫城…</p><div class="map-title"><span>03 / 长安禁苑</span><h1>大明宫</h1><small>DAMING PALACE</small></div><div id="pins"></div><div id="foundation-locator" class="pin" hidden></div><div class="mobile-details" role="group" aria-label="宫苑近景直达"><span>近景直达</span><button type="button" data-detail="3">殿内全景</button><button type="button" data-detail="4">看柱梁</button><button type="button" data-detail="5">近看陈设</button><button type="button" data-detail="6">丹凤门</button><button type="button" data-detail="7">太液池木廊</button><button type="button" data-detail="8">宣政殿前</button><button type="button" data-detail="17">宣政殿内</button><button type="button" data-detail="9">紫宸殿前</button><button type="button" data-detail="18">紫宸殿内</button><button type="button" data-detail="10">麟德殿外</button><button type="button" data-detail="16">麟德殿内</button><button type="button" data-detail="11">玄武门前</button><button type="button" data-detail="12">重玄门前</button><button type="button" data-detail="13">右银台门</button><button type="button" data-detail="19">长生殿前</button><button type="button" data-detail="22">长生殿内</button><button type="button" data-detail="20">咸宁殿前</button><button type="button" data-detail="23">咸宁殿内</button><button type="button" data-detail="21">少阳院</button><button type="button" data-detail="24">少阳院起居堂</button><button type="button" data-detail="25">左银台门外</button><button type="button" data-detail="26">东门内侧</button><button type="button" data-detail="27">建福门外</button><button type="button" data-detail="28">建福门内</button><button type="button" data-detail="29">望仙门外</button><button type="button" data-detail="30">望仙门内</button><button type="button" data-detail="31">九仙门外</button><button type="button" data-detail="32">九仙门内</button><button type="button" data-detail="33">望三清殿</button></div><button id="site-plan" type="button">宫城布局图</button><button id="full-plan" type="button">看宫墙总览</button><button id="walk" type="button">▶ 沿中轴参观</button><section id="tour" aria-label="中轴导览" hidden><div id="tour-step"></div><strong id="tour-title"></strong><div id="walking-controls" class="tour-actions" hidden><button id="walk-back" type="button">向后走</button><button id="walk-forward" type="button">向前走</button><button id="walk-pause" type="button" hidden>暂停步行</button><span id="walking-status" role="status"></span></div><div class="tour-actions"><button id="tour-prev">上一步</button><button id="tour-next">下一步</button><button id="tour-exit">回到总览</button><button id="tour-stops" type="button">站点</button><button id="tour-plan" type="button">布局图</button></div></section><div class="weather"><div class="group" aria-label="昼夜"><button data-light="day">☀ 日景</button><button data-light="night">☾ 夜景</button></div><div class="group" aria-label="季节"><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn">秋</button><button data-season="winter">冬</button></div></div><div class="navigation"><div class="north"><b>↑</b><small>北 N</small></div><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="复位">⌂</button></div><div class="map-tip"><b id="map-gesture">拖动平移 · 滚轮或双指缩放</b> <span>／ 艺术复原 · 非实测地图</span></div></section>
+<aside><div class="aside-top">宫苑导览</div><nav id="places" aria-label="地点"></nav><button id="built-era" type="button" hidden>切到 663 年 · 查看建成后的宫城</button><article aria-live="polite"><div id="kicker"></div><h2 id="place"></h2><p id="description"></p><button id="place-detail" type="button" hidden></button><button id="build-open" type="button" hidden>看营造</button><section class="hall-details" aria-labelledby="hall-details-title"><div id="hall-details-title">可看视角</div><div class="detail-grid"><button type="button" data-detail="3">殿内全景</button><button type="button" data-detail="4">看柱梁</button><button type="button" data-detail="5">近看陈设</button></div><div class="detail-grid detail-grid-other"><button type="button" data-detail="6">丹凤门门道</button><button type="button" data-detail="7">太液池木廊</button><button type="button" data-detail="8">宣政殿前</button><button type="button" data-detail="17">宣政殿内</button><button type="button" data-detail="9">紫宸殿前</button><button type="button" data-detail="18">紫宸殿内</button><button type="button" data-detail="10">麟德殿外</button><button type="button" data-detail="16">麟德殿内</button><button type="button" data-detail="11">玄武门前</button><button type="button" data-detail="12">重玄门前</button><button type="button" data-detail="13">右银台门</button><button type="button" data-detail="19">长生殿前</button><button type="button" data-detail="22">长生殿内</button><button type="button" data-detail="20">咸宁殿前</button><button type="button" data-detail="23">咸宁殿内</button><button type="button" data-detail="21">少阳院</button><button type="button" data-detail="24">少阳院起居堂</button><button type="button" data-detail="25">左银台门外</button><button type="button" data-detail="26">东门内侧</button><button type="button" data-detail="27">建福门外</button><button type="button" data-detail="28">建福门内</button><button type="button" data-detail="29">望仙门外</button><button type="button" data-detail="30">望仙门内</button><button type="button" data-detail="31">九仙门外</button><button type="button" data-detail="32">九仙门内</button><button type="button" data-detail="33">望三清殿</button></div></section><div class="story"><div class="story-label">人物志 <span>PEOPLE &amp; PLACES</span></div><h3 id="person"></h3><p id="story"></p><a id="source" target="_blank" rel="noopener noreferrer">查阅史料 ↗</a></div></article></aside></main>
+<footer><div class="timeline-info"><div>大明宫纪年<small>PALACE CHRONICLE</small></div><button id="play" aria-label="播放纪年">▶</button></div><div class="timeline"><input id="year" type="range" min="0" max="3" value="1" aria-label="大明宫纪年"><div id="events"></div></div></footer>
+<dialog id="notes"><form method="dialog"><button aria-label="关闭">×</button></form><p class="eyebrow">ABOUT THE RECONSTRUCTION</p><h2>复原说明</h2><p>建成时期的外景按提供的整宫模型显示，含元殿由单体模型按同名铺地网格配准。宫城布局图可查何岁利发表的《唐大明宫遗址考古平面图》。现有步行和殿内视角仍为示意复原。纪年串联故事和地点，开建纪元不显示后期建筑。</p><p>键盘：聚焦地图后，方向键平移，＋／− 缩放，Home 复位。</p><a href="https://en.chinaculture.org/library/2008-02/15/content_36814.htm" target="_blank" rel="noopener noreferrer">大明宫遗址资料 ↗</a></dialog>
+<dialog id="palace-plan" aria-labelledby="palace-plan-title">
+  <div class="plan-header"><h2 id="palace-plan-title">大明宫布局图</h2><form method="dialog"><button type="submit" aria-label="关闭宫城布局图">关闭 ×</button></form></div>
+  <div class="plan-body">
+    <div class="plan-map" aria-label="宫城布局，北朝上">
+      <canvas id="plan-drawing" width="1394" height="1560" aria-hidden="true"></canvas>
+      <img id="plan-source" hidden src="./assets/daming-fig1.png?v=0.22.0" alt="何岁利论文图一：唐大明宫遗址考古平面图">
+      <div id="plan-sites" role="group" aria-label="宫城地标"></div>
+    </div>
+    <section class="plan-info">
+      <div id="plan-foundations" aria-label="已标绘的殿址"><span>已标绘的殿址</span></div>
+      <div id="plan-forecourt" aria-label="前朝遗址"><span>前朝遗址</span></div>
+      <div class="plan-legend"><span>宫墙与基址</span><span>图载道路</span><span class="estimated">参观路径</span><span>水系</span><span class="estimated">推定复原</span></div>
+      <div class="plan-overlay">
+        <label><input type="checkbox" id="plan-source-toggle"> 叠加考古原图</label>
+        <label for="plan-source-opacity">原图透明度</label>
+        <input id="plan-source-opacity" type="range" min="0" max="100" value="55">
+        <button type="button" id="plan-overhead">在三维中正俯视</button>
+      </div>
+      <div aria-live="polite"><h3 id="plan-site-title"></h3><p id="plan-site-description"></p><div id="plan-dimensions" hidden></div></div>
+
+      <div id="plan-estimates" aria-label="推定复原地点"></div>
+      <button id="plan-visit" type="button" hidden>在三维宫城中查看</button>
+      <button id="plan-enter-foundation" type="button" hidden>进入殿内</button>
+      <button id="plan-base-only" type="button" hidden>仅看基址</button>
+      <div class="plan-routes" aria-label="游览路线">
+        <button type="button" data-plan-route="axis">走中轴路线</button>
+        <button type="button" data-plan-route="north">走后苑与北门</button>
+        <button type="button" data-plan-route="south">沿南墙走</button>
+        <button type="button" data-plan-route="northwest">走西北苑道</button>
+        <button type="button" data-plan-route="forecourt">看前朝遗址</button>
+        <button type="button" data-plan-route="yanying">步行去延英殿</button>
+        <button type="button" data-plan-route="qingsi">步行去清思殿</button>
+      </div>
+      <p id="plan-era-hint" hidden>导览路线从 663 年的建成场景开始。</p>
+      <p id="plan-map-version" class="plan-note"></p>
+      <p class="plan-note">依据图一的 500 米尺换算。以含元殿主台基为局部坐标原点。虚线标记的起居建筑为推定复原。</p>
+      <a href="https://img.dpm.org.cn/Uploads/file/2025/07/17/1752722606mrRKbMRSX218986.pdf#page=8" target="_blank" rel="noopener noreferrer">何岁利 · 唐大明宫遗址考古平面图 ↗</a>
+    </section>
+  </div>
+</dialog>
+<dialog id="tour-stops-dialog" aria-labelledby="tour-stops-title">
+  <div class="plan-header"><h2 id="tour-stops-title">导览站点</h2><form method="dialog"><button type="submit" aria-label="关闭站点列表">关闭 ×</button></form></div>
+  <div id="tour-stop-list" role="group" aria-label="选择站点"></div>
+</dialog>
+<dialog id="palace-life" aria-labelledby="palace-life-title">
+  <div class="plan-header"><h2 id="palace-life-title">宫中起居</h2><form method="dialog"><button type="submit" aria-label="关闭宫中起居">关闭 ×</button></form></div>
+  <section>
+    <h3>皇帝在哪里上朝</h3>
+    <p>含元殿用于大朝会和典礼，宣政殿是中朝，紫宸殿用于内朝。沿中轴向北，朝仪空间逐步收进宫城深处。</p>
+    <div class="life-sites"><button data-life-site="1">看含元殿</button><button data-life-site="3">看宣政殿</button><button data-life-site="4">看紫宸殿</button></div>
+    <a href="https://img.dpm.org.cn/Uploads/file/2025/07/17/1752722606mrRKbMRSX218986.pdf" target="_blank" rel="noopener noreferrer">大明宫考古与宫城布局</a>
+  </section>
+  <section>
+    <h3>皇帝和后妃在哪里起居</h3>
+    <p>大明宫的寝居安排随皇帝和时期变化。唐肃宗在大明宫的寝殿有长生殿，宣宗和懿宗的寝居与咸宁殿有关。后妃的起居可在内廷范围理解，具体人物住过哪座殿需要逐人、逐时期核对。</p>
+    <a href="https://ih.sass.org.cn/_upload/article/files/19/a4/1252e7b14bf6a298ab7a393205fb/c202f5ef-3bd3-4dcd-a03f-39dc521dce69.pdf#page=10" target="_blank" rel="noopener noreferrer">唐长安宫中寝殿研究</a>
+  </section>
+  <section>
+    <h3>太子和其他皇子住哪里</h3>
+    <p>研究指出，大明宫东、西两处少阳院曾是太子的居所。其他皇子的居住安排随身份、封爵和时期而变，需要分别查证。</p>
+    <a href="https://www.lsdlyj.com.cn/CN/abstract/abstract53776.shtml" target="_blank" rel="noopener noreferrer">大明宫少阳院方位、布局及功能研究</a>
+  </section>
+  <div class="life-sites"><button data-life-site="9">看长生殿</button><button data-life-site="10">看咸宁殿</button><button data-life-site="11">看少阳院</button></div>
+  <section>
+    <h3>目前做到哪里</h3>
+    <ul>
+      <li>含元殿、宣政殿、紫宸殿和麟德殿均可看殿内。</li>
+      <li>长生殿、咸宁殿、少阳院已有三维示意。后妃居住区目前可阅读导读。</li>
+    </ul>
+  </section>
+</dialog>
+<dialog id="construction-dialog" aria-labelledby="construction-title">
+  <div class="plan-header"><h2 id="construction-title">含元殿营造</h2><form method="dialog"><button type="submit" aria-label="关闭营造">关闭 ×</button></form></div>
+  <div id="construction-canvas" tabindex="0" aria-label="含元殿三维营造，可拖动旋转或用方向键"></div>
+  <div class="construction-controls">
+    <div class="construction-views" role="group" aria-label="营造视角">
+      <button type="button" data-build-view="overview">全景</button><button type="button" data-build-view="eaves">看檐下</button><button type="button" data-build-view="terrace">看台基</button>
+    </div>
+    <div class="construction-playback">
+      <button id="construction-play" type="button">播放</button><button id="construction-replay" type="button">重播</button>
+      <input id="construction-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="营造进度">
+    </div>
+    <output id="construction-stage">准备营造</output>
+  </div>
+  <p class="construction-note">与宫城主场景共用含元殿模型。按台基、柱网、墙面梁枋、斗拱、屋面与出檐分段演示，施工次序为示意。</p>
+  <a href="https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923623109161543.pdf#page=112" target="_blank" rel="noopener noreferrer">建筑形制参考</a>
+</dialog>
+<script type="module">
+  if (location.pathname.endsWith('/') && !location.search && !location.hash) {
+    location.replace('atlas.html');
+  } else if (new URLSearchParams(location.search).get('palace') === 'forbidden-city') {
+    import('./forbidden-city.js?v=0.22.21');
+  } else {
+    import('./app.js?v=0.22.0');
+  }
+</script></body></html>

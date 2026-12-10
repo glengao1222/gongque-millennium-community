@@ -1,0 +1,14 @@
+body{background:#171b17}
+.palace-overview{width:100%;height:calc(100dvh - 71px);min-height:640px;display:grid;grid-template-columns:minmax(0,1fr) 315px}
+#city-view{position:relative;isolation:isolate;overflow:hidden;background:#464e3f}
+#city-canvas,#city-labels{position:absolute;inset:0}#city-canvas canvas{display:block;width:100%;height:100%}#city-labels{pointer-events:none}
+#city-view h1{position:absolute;left:clamp(22px,3vw,50px);top:24px;margin:0;text-shadow:0 2px 14px #17170f;pointer-events:none;font-size:clamp(46px,6vw,86px)}
+#city-view h1 small{display:block;margin-bottom:9px;font:12px "PingFang SC",sans-serif;color:var(--gold);letter-spacing:.22em}
+.city-zoom{position:absolute;right:20px;bottom:26px;display:flex;flex-direction:column;align-items:stretch;gap:5px}.city-zoom button,.city-pin{background:#252820ee;color:var(--paper);border:1px solid #d0a67670;border-radius:4px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px}#city-in,#city-out{font-size:19px;line-height:1.15;min-height:37px}.city-pin[aria-current=true]{background:#63452e;border-color:#e9be86}
+.city-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-105%);white-space:nowrap;box-shadow:0 2px 8px #17170f80}.city-pin::after{position:absolute;content:"";left:50%;top:100%;height:8px;border-left:1px solid #e9be86}
+.city-gesture,#city-error{position:absolute;bottom:13px;left:21px;margin:0;background:#181b16e6;padding:5px 8px;border-radius:3px;font-size:12px;color:var(--paper)}
+.city-aside{padding:26px 24px;overflow:auto;border-left:1px solid var(--line);background:#1d221c}.city-aside h2{margin:0;font-size:29px}.city-aside>p{margin:5px 0 21px;font-size:13px}
+#city-sites{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#city-sites a{border:1px solid var(--line);padding:8px 2px;text-align:center;text-decoration:none;border-radius:3px;font-size:13px;background:#262b22}#city-sites a[aria-current=true]{border-color:#c09663;background:#453423;color:var(--gold)}
+#city-detail{border-block:1px solid var(--line);margin:24px 0 20px;padding:15px 0;min-height:135px}#city-detail h3{font-size:31px;margin:0}#city-detail p,.city-aside footer{font-size:13px}
+@media(max-width:760px){.palace-overview{display:block;height:auto}.city-aside{border-left:0}#city-view{height:65svh;min-height:420px}}

@@ -1,0 +1,97 @@
+:root {
+  color-scheme:dark;
+  --ground:#171d19;
+  --paper:#f1e8d4;
+  --muted:#b4b5a3;
+  --gold:#efc786;
+  --line:#c3b28b36;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--ground);
+  color:var(--paper);
+}
+* { box-sizing:border-box; }
+body { margin:0; }
+a { color:inherit;text-underline-offset:.24em; }
+a:hover { color:var(--gold); }
+a:focus-visible { outline:2px solid var(--gold);outline-offset:4px; }
+.atlas-header {
+  min-height:62px;
+  padding:10px clamp(18px,4vw,65px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.brand { text-decoration:none;font:700 19px "Songti SC",serif;letter-spacing:.11em; }
+.brand b {
+  width:32px;height:32px;display:inline-grid;place-items:center;
+  border-radius:3px;background:#863c2b;margin-right:6px;
+}
+main { width:min(1460px,calc(100% - clamp(32px,8vw,130px)));margin:auto;padding-bottom:38px; }
+.atlas-intro { display:flex;align-items:baseline;gap:24px;padding:22px 0 17px; }
+h1,h2,h3,.city-label strong { font-family:"Songti SC","Noto Serif CJK SC",serif; }
+h1 { margin:0;font-size:clamp(36px,5.1vw,74px);line-height:1.1;letter-spacing:.07em; }
+.atlas-intro p { margin:0;color:var(--muted);font-size:14px; }
+.atlas-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,338px);gap:18px;align-items:stretch; }
+.atlas-map { margin:0;border:1px solid var(--line);background:#1c241e;min-width:0; }
+.map-plane { position:relative;isolation:isolate;aspect-ratio:1440/980;background:#29362e; }
+.map-plane img { position:absolute;inset:0;width:100%;height:100%;display:block; }
+.map-city { position:absolute;left:var(--x);top:var(--y);z-index:1; }
+.city-beijing { --x:66%;--y:22%; }
+.city-changan { --x:44%;--y:47%; }
+.city-bianjing { --x:60%;--y:45%; }
+.city-linan { --x:77%;--y:65%; }
+.map-city::before {
+  content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;
+  border:1px solid #edcd95;border-radius:50%;background:#28342b;box-shadow:0 0 0 4px #19231a55;
+}
+.map-city:has(a)::before,.map-city.highlighted::before { background:var(--gold); }
+.city-label {
+  position:absolute;min-width:max-content;display:grid;gap:4px;left:9px;top:9px;
+  padding:7px 9px;background:#1b2521ec;border:1px solid #c3b28b46;
+  box-shadow:0 6px 18px #12191350;font-size:11px;color:var(--muted);
+}
+.city-changan .city-label { left:auto;right:9px;top:5px; }
+.city-bianjing .city-label { top:-13px; }
+.city-linan .city-label { left:auto;right:9px; }
+.city-label strong { font-size:15px;color:var(--paper); }
+.city-label a { color:var(--gold);font-weight:600;display:inline-flex;align-items:center;min-height:28px; }
+.highlighted .city-label,.city-label:focus-within { border-color:#efc786;color:#efe4c9; }
+.map-north { position:absolute;left:14px;top:12px;color:#dedbc6;font-size:22px; }
+.map-north span { font-size:12px;vertical-align:middle; }
+figcaption { display:flex;align-items:center;gap:13px;padding:9px 12px;font-size:11px;color:var(--muted); }
+figcaption i { display:inline-block;width:7px;height:7px;border:1px solid #efc786;border-radius:50%;margin-right:5px; }
+figcaption .open-dot { background:var(--gold); }
+.map-source { margin-left:auto;text-align:right; }
+.volumes { display:flex;flex-direction:column;padding:13px 16px 9px;border:1px solid var(--line);background:#1d241e; }
+.volumes h2 { margin:0 0 8px;font-size:19px; }
+.volumes ol { flex:1;display:grid;grid-template-rows:repeat(7,minmax(56px,1fr));list-style:none;margin:0 0 0 4px;padding:0; }
+.volumes li {
+  position:relative;display:grid;grid-template-columns:33px minmax(0,1fr) auto;align-items:center;gap:7px;
+  border-left:1px solid #dfc29e55;border-bottom:1px solid var(--line);
+  min-height:56px;padding:6px 0 6px 12px;
+}
+.volumes li:last-child { border-bottom:0; }
+.volumes li::before {
+  content:"";position:absolute;left:-4px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;
+  border:1px solid #ad9270;background:#1d241e;
+}
+.volumes .available::before { background:var(--gold);border-color:var(--gold); }
+.volumes h3 { margin:3px 0 0;font-size:17px;line-height:1.12; }
+.period,.volume,.pending { color:var(--muted);font-size:10px; }
+.volumes .available h3,.volumes a { color:var(--gold); }
+.volumes a { font-size:11px;white-space:nowrap;min-height:40px;display:flex;align-items:center; }
+@media(max-width:870px){
+  .atlas-layout { grid-template-columns:1fr; }
+  .volumes li { grid-template-columns:42px minmax(0,1fr) auto; }
+}
+@media(max-width:480px){
+  .atlas-intro { align-items:flex-start;flex-direction:column;gap:8px;padding-top:18px; }
+  .atlas-intro p { font-size:12px; }
+  .city-label { padding:4px 5px;font-size:9px;gap:2px; }
+  .city-label strong { font-size:12px; }
+  .city-label a { min-height:23px; }
+  .city-beijing .city-label { top:-15px; }
+  figcaption { gap:9px;padding-inline:8px; }
+}

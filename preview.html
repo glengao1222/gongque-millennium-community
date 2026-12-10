@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宫阙千年 · 故宫室内样板</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+.preview-controls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+button{background:#212a23;color:#f1e8d4;border:1px solid #7c715b;padding:8px 12px;border-radius:4px;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:#573b28;border-color:#efc786;color:#efc786}
+#scene{height:clamp(300px,65dvh,700px);border:1px solid #6a6552;background:#32251e}
+canvas{display:block;touch-action:none;cursor:grab}
+#status{color:#b4b5a3;font-size:13px}
+</style>
+<header class="atlas-header"><a class="brand" href="atlas.html"><b>宮</b> 宫阙千年</a><a href="atlas.html">返回七卷地图</a></header>
+<main>
+  <h1 style="margin-top:20px;font-size:clamp(28px,5vw,54px)">故宫室内样板</h1>
+  <div id="rooms" class="preview-controls" role="group" aria-label="选择殿宇"></div>
+  <div id="angles" class="preview-controls" role="group" aria-label="选择视角"></div>
+  <div id="scene"></div>
+  <p id="status" role="status">清代室内示意复原 · 拖动转头</p>
+</main>
+<script type="module" src="preview.js"></script>
+</html>

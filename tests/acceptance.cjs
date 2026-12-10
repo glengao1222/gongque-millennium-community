@@ -1,0 +1,234 @@
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT||'playwright');
+const base=process.env.PALACE_URL||'http://127.0.0.1:8178';
+(async()=>{
+ const b=await chromium.launch({headless:true,executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const p=await b.newPage({viewport:{width:1440,height:900}}), errors=[];
+ const watch=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'||/WebGL unavailable|Shader Error/.test(m.text()))errors.push(m.text());});};
+ watch(p);await p.goto(base+'/?qa');await p.waitForFunction(()=>window.palaceQA?.()?.triangles>1000);
+ const state=()=>p.evaluate(()=>palaceQA());
+ assert.equal(await p.locator('#place').textContent(),'含元殿');
+ assert.ok(await p.locator('.pin:visible').count()>=5);
+ if(process.env.PALACE_SCREEN)await p.screenshot({path:process.env.PALACE_SCREEN});
+ await p.locator('.pin').first().click();assert.equal(await p.locator('#place').textContent(),'丹凤门');
+ await p.getByRole('button',{name:'开元之初',exact:false}).click();assert.match(await p.locator('#person').textContent(),/李隆基/);
+ await p.waitForFunction(()=>Math.abs(palaceQA().z+(683-420)*50/147)<1);
+ await p.locator('#home').click();await p.waitForFunction(()=>Math.abs(palaceQA().z-12)<1);
+ await p.locator('#plus').click();assert.ok((await state()).zoom>1);
+ await p.locator('#minus').click();assert.ok(Math.abs((await state()).zoom-1)<.01);
+ const rect=await p.locator('#scene canvas').boundingBox();await p.mouse.move(rect.x+rect.width*.62,rect.y+rect.height*.7);await p.mouse.wheel(0,-180);await p.waitForFunction(()=>palaceQA().zoom>1.05);
+ const old=(await state()).x;await p.mouse.down();await p.mouse.move(rect.x+rect.width*.62+100,rect.y+rect.height*.7,{steps:4});await p.mouse.up();await p.waitForFunction(x=>Math.abs(palaceQA().x-x)>3,old);
+ await p.locator('#map').focus();await p.keyboard.press('Home');await p.waitForFunction(()=>Math.abs(palaceQA().x)<.05&&Math.abs(palaceQA().z-12)<.05&&palaceQA().zoom===1);
+ // The selected marker must track screen-space drag in both axes without release drift.
+ const marker=()=>p.locator('.pin').nth(1).evaluate(e=>[parseFloat(e.style.left),parseFloat(e.style.top)]);
+ const before=await marker(), sx=rect.x+rect.width*.7, sy=rect.y+rect.height*.66;
+ await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+45,sy+56,{steps:5});
+ await p.waitForFunction(([x,y])=>{const m=document.querySelectorAll('.pin')[1];return Math.abs(parseFloat(m.style.left)-x-45)<2&&Math.abs(parseFloat(m.style.top)-y-56)<2},before);
+ await p.mouse.up();const released=await marker();await p.waitForTimeout(240);
+ assert.deepEqual(await marker(),released);
+ await p.locator('#home').click();await p.waitForFunction(()=>Math.abs(palaceQA().x)<.1);
+ await p.locator('[data-light=night]').click();assert.equal((await state()).night,true);
+ for(const season of ['spring','summer','winter','autumn']){await p.locator('[data-season='+season+']').click();assert.equal((await state()).season,season);}
+ for(const weather of ['mist','rain','clear']){await p.locator('#weather').selectOption(weather);assert.equal((await state()).weather,weather);assert.equal((await state()).clearSky,weather==='clear'&&!(await state()).night);}
+ await p.locator('#weather').selectOption('snow');
+ assert.equal((await state()).season,'winter');assert.equal((await state()).snowCoverage,1);
+ await p.locator('[data-season=autumn]').click();assert.equal((await state()).weather,'clear');
+ if(process.env.PALACE_NIGHT)await p.screenshot({path:process.env.PALACE_NIGHT});
+ await p.locator('#year').focus();await p.keyboard.press('Home');assert.equal((await state()).phase,0);assert.match(await p.locator('#person').textContent(),/李世民/);
+ await p.waitForFunction(()=>document.querySelectorAll('.pin:not([hidden])').length===1);
+ assert.equal(await p.locator('#walk').isDisabled(),true);
+ assert.equal(await p.locator('.hall-details').isVisible(),false);
+ await p.locator('#site-plan').click();
+ assert.match(await p.locator('#plan-visit').textContent(),/切到 663 年/);
+ await p.locator('#palace-plan form button').click();
+ assert.equal((await state()).phase,0);
+ await p.getByRole('button',{name:'播放纪年'}).click();await p.waitForFunction(()=>palaceQA().phase===1,null,{timeout:7000});await p.getByRole('button',{name:'暂停纪年'}).click();
+ await p.getByRole('button',{name:'664 二圣临朝'}).click();assert.match(await p.locator('#person').textContent(),/武则天/);
+ await p.locator('#about').click();assert.equal(await p.locator('#notes').isVisible(),true);await p.keyboard.press('Escape');
+ await p.locator('[data-light=day]').click();
+ await p.getByRole('button',{name:'沿中轴参观',exact:false}).click();
+ assert.equal((await state()).walkIndex,0);assert.match(await p.locator('#place').textContent(),/丹凤门外/);
+ await p.locator('#tour-next').click();await p.waitForFunction(()=>palaceQA().walkIndex===1&&palaceQA().walkSettled&&Math.abs(palaceQA().eye[2]-(80-7)*.37)<.1);
+ await p.locator('#tour-next').click();await p.waitForFunction(()=>palaceQA().walkIndex===2&&palaceQA().walkSettled&&Math.abs(palaceQA().eye[2]-(52-7)*.37)<.1);
+ assert.match(await p.locator('#place').textContent(),/含元殿前/);
+ if(process.env.PALACE_WALK)await p.screenshot({path:process.env.PALACE_WALK});
+ await p.getByRole('button',{name:'进入殿内'}).click();
+ await p.waitForFunction(()=>palaceQA().walkIndex===3&&palaceQA().walkSettled&&Math.abs(palaceQA().eye[1]-7.05*.37)<.1);
+ assert.match(await p.locator('#place').textContent(),/殿内一瞥/);
+ assert.match(await p.locator('#story').textContent(),/示意陈设/);
+ await p.locator('#tour-next').click();
+ await p.waitForFunction(()=>palaceQA().walkIndex===4&&palaceQA().walkSettled&&Math.abs(palaceQA().eye[0]-4.25*.37)<.01);
+ assert.match(await p.locator('#place').textContent(),/柱列与梁架/);
+ await p.locator('#tour-next').click();
+ await p.waitForFunction(()=>palaceQA().walkIndex===5&&palaceQA().walkSettled&&Math.abs(palaceQA().eye[2]-(5.05-7)*.37)<.01);
+ assert.match(await p.locator('#person').textContent(),/武则天/);
+ if(process.env.PALACE_INSIDE)await p.screenshot({path:process.env.PALACE_INSIDE});
+ await p.getByRole('button',{name:'前往宣政殿'}).click();
+ assert.equal((await state()).walkIndex,8);
+ await p.getByRole('button',{name:'进入宣政殿'}).click();assert.equal((await state()).walkIndex,17);
+ await p.getByRole('button',{name:'前往紫宸殿'}).click();assert.equal((await state()).walkIndex,9);
+ await p.getByRole('button',{name:'进入紫宸殿'}).click();assert.equal((await state()).walkIndex,18);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,9);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,17);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,8);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,5);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,4);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,3);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,2);
+ await p.locator('#tour-prev').click();assert.equal((await state()).walkIndex,1);
+ await p.keyboard.press('Escape');assert.equal((await state()).walkIndex,-1);assert.equal(await p.locator('#tour').isVisible(),false);
+ await p.locator('#walk').click();
+ const lookX=rect.x+rect.width*.65, lookY=rect.y+rect.height*.58;
+ await p.mouse.click(lookX,lookY);
+ assert.equal((await state()).walkIndex,0);
+ assert.equal((await state()).walkYaw,0);
+ await p.mouse.move(lookX,lookY);await p.mouse.down();await p.mouse.move(lookX+60,lookY+28,{steps:4});await p.mouse.up();
+ assert.equal((await state()).walkIndex,0);
+ assert.ok(Math.abs((await state()).walkYaw)>.05);
+ await p.mouse.wheel(0,-180);await p.waitForFunction(()=>palaceQA().walkZoom>1);
+ assert.equal((await state()).walkIndex,0);
+ await p.locator('#tour-exit').click();
+ await p.locator('#places').getByRole('button',{name:'含元殿',exact:true}).click();
+ await p.locator('.hall-details [data-detail="4"]').click();assert.equal((await state()).walkIndex,4);
+ assert.equal(await p.locator('.hall-details [data-detail="4"]').getAttribute('aria-pressed'),'true');
+ await p.locator('.hall-details [data-detail="5"]').click();assert.equal((await state()).walkIndex,5);
+ await p.locator('#tour-exit').click();assert.equal((await state()).walkIndex,-1);
+ await p.locator('#places').getByRole('button',{name:'丹凤门',exact:true}).click();
+ await p.locator('#place-detail').click();assert.equal((await state()).walkIndex,6);assert.match(await p.locator('#place').textContent(),/五道门洞/);
+ assert.equal(await p.locator('#tour-next').isVisible(),false);
+ if(process.env.PALACE_GATE)await p.screenshot({path:process.env.PALACE_GATE});
+ await p.locator('#places').getByRole('button',{name:'太液池',exact:true}).click();
+ await p.locator('#place-detail').click();assert.equal((await state()).walkIndex,7);assert.match(await p.locator('#place').textContent(),/临水亭/);
+ assert.equal(await p.locator('#map').getAttribute('data-interior'),null);
+ if(process.env.PALACE_PAVILION)await p.screenshot({path:process.env.PALACE_PAVILION});
+ await p.locator('#tour-exit').click();assert.equal((await state()).walkIndex,-1);
+ await p.locator('#site-plan').click();
+ const palacePlan=p.locator('#palace-plan');
+ assert.equal(await palacePlan.isVisible(),true);
+ await p.locator('#plan-source-toggle').check();
+ await p.locator('#plan-source-opacity').fill('72');
+ assert.equal(await p.locator('#plan-source').evaluate(img=>getComputedStyle(img).opacity),'0.72');
+ await p.locator('#plan-estimates').getByRole('button',{name:'长生殿'}).click();
+ assert.match(await p.locator('#plan-site-description').textContent(),/推定复原/);
+ await p.locator('#plan-source-toggle').uncheck();
+ await palacePlan.getByRole('button',{name:'重玄门',exact:true}).click();
+ assert.match(await p.locator('#plan-site-description').textContent(),/北夹城/);
+ assert.equal(await p.locator('#plan-visit').isVisible(),true);
+ await palacePlan.getByRole('button',{name:'太液池',exact:true}).click();
+ await p.locator('#plan-visit').click();
+ assert.equal(await palacePlan.isVisible(),false);
+ assert.equal(await p.locator('#place').textContent(),'太液池');
+ await p.locator('#full-plan').click();
+ await p.waitForFunction(()=>palaceQA().zoom<.8&&Math.abs(palaceQA().z+(683-544)*50/147)<1);
+ if(process.env.PALACE_ENCLOSURE)await p.screenshot({path:process.env.PALACE_ENCLOSURE});
+ for(const [name,index] of [['太液池',7],['麟德殿',10],['麟德殿',16],['玄武门',11],['北夹城',15],['重玄门',12]]){
+   if(index===7){
+     await p.locator('#places').getByRole('button',{name,exact:true}).click();
+     await p.locator('#place-detail').click();
+   }else await p.locator('#tour-next').click();
+   assert.equal((await state()).walkIndex,index);
+   assert.match(await p.locator('#tour-title').textContent(),new RegExp(name));
+ }
+ await p.getByRole('button',{name:'完成导览'}).click();assert.equal((await state()).walkIndex,-1);
+ await p.locator('#places').getByRole('button',{name:'紫宸殿',exact:true}).click();
+ await p.locator('.hall-details [data-detail="9"]').click();
+ await p.locator('#tour-plan').click();
+ assert.equal(await p.locator('#plan-site-title').textContent(),'紫宸殿');
+ await p.keyboard.press('Escape');
+ assert.equal(await p.locator('#palace-plan').isVisible(),false);
+ assert.equal((await state()).walkIndex,9);
+ await p.locator('#tour-exit').click();
+ await p.locator('#site-plan').click();
+ await p.locator('[data-plan-route="axis"]').click();
+ assert.equal((await state()).walkIndex,0);
+ await p.locator('#tour-plan').click();
+ await p.locator('[data-plan-route="north"]').click();
+ assert.equal((await state()).walkIndex,14);
+ await p.locator('#tour-stops').click();
+ await p.locator('#tour-stop-list').getByRole('button',{name:/两门之间/}).click();
+ assert.equal((await state()).walkIndex,15);
+ await p.locator('#tour-plan').click();
+ await p.locator('#plan-sites').getByRole('button',{name:'右银台门',exact:true}).click();
+ await p.locator('#plan-visit').click();
+ assert.equal(await p.locator('#place').textContent(),'右银台门');
+ await p.locator('#place-detail').click();
+ assert.equal((await state()).walkIndex,13);
+ await p.locator('#tour-exit').click();
+ const contextualDetail=p.locator('#place-detail');
+ for(const [name,step] of [['丹凤门',6],['含元殿',3],['太液池',7]]){
+   await p.locator('#places').getByRole('button',{name,exact:true}).click();
+   assert.equal(await contextualDetail.textContent(),'看近景');
+   const expected=step===3?['3','4','5']:[];
+   assert.deepEqual(await p.locator('.hall-details [data-detail]:visible').evaluateAll(buttons=>buttons.map(b=>b.dataset.detail)),expected);
+   const entry=step===3?p.locator('.hall-details [data-detail="3"]'):contextualDetail;
+   await entry.click();
+   assert.equal((await state()).walkIndex,step);
+   await p.getByRole('button',{name:'回到总览'}).click();
+   assert.equal((await state()).walkIndex,-1);
+   assert.equal(await entry.evaluate(button=>button===document.activeElement),true);
+ }
+ for(const [index,name] of ['清思殿','三清殿','延英殿'].entries()){
+   const button=p.locator('#places').getByRole('button',{name,exact:true});
+   await button.click();
+   assert.equal((await state()).walkIndex,34+index);
+   await p.locator('#tour-exit').click();
+   assert.ok(await button.evaluate(el=>el===document.activeElement));
+ }
+ await p.locator('#full-plan').click();
+ for(const name of ['清思殿','三清殿','延英殿']){
+   await p.locator('#pins').getByRole('button',{name,exact:true}).waitFor({state:'visible'});
+ }
+ await p.locator('#site-plan').click();
+ for(const name of ['西朝堂','东朝堂','望仙台']){
+   await p.locator('#plan-forecourt').getByRole('button',{name,exact:true}).click();
+   assert.match(await p.locator('#plan-site-description').textContent(),/基址/);
+ }
+ await p.locator('[data-plan-route=forecourt]').click();
+ for(let i=37;i<=39;i++){
+   assert.equal((await state()).walkIndex,i);
+   assert.match(await p.locator('#tour-title').textContent(),/基址/);
+   await p.locator('#tour-next').click();
+ }
+ await p.close();
+ if(process.env.PALACE_DESKTOP_ONLY){
+   assert.deepEqual(errors,[]);
+   console.log('PASS desktop overview, map, timeline, guided routes, weather and camera controls');
+   return;
+ }
+ const phone=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});watch(phone);await phone.goto(base+'/?qa');await phone.waitForFunction(()=>window.palaceQA?.()?.triangles>1000);
+ assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await phone.locator('#walk').tap();
+ await phone.locator('#tour-next').tap();
+ await phone.locator('#tour-next').tap();
+ assert.equal(await phone.evaluate(()=>palaceQA().walkIndex),2);
+ await phone.locator('#tour-exit').tap();
+ await phone.locator('.mobile-details [data-detail="5"]').tap();assert.equal(await phone.evaluate(()=>palaceQA().walkIndex),5);
+ assert.equal(await phone.evaluate(()=>scrollY),0);
+ await phone.locator('#places').getByRole('button',{name:'太液池',exact:true}).tap();
+ await phone.evaluate(()=>scrollTo(0,0));
+ await phone.locator('.mobile-details [data-detail="7"]').tap();assert.equal(await phone.evaluate(()=>palaceQA().walkIndex),7);
+ await phone.locator('#scene canvas').tap({position:{x:195,y:245}});
+ assert.equal(await phone.evaluate(()=>palaceQA().walkIndex),7);
+ assert.equal(await phone.evaluate(()=>palaceQA().walkYaw),0);
+ await phone.locator('#tour-exit').tap();
+ await phone.locator('#places').getByRole('button',{name:'太液池'}).tap();assert.match(await phone.locator('#place').textContent(),/太液池/);
+ await phone.evaluate(()=>{window.testPointers=0;document.querySelector('#scene').addEventListener('pointerdown',()=>window.testPointers++);});
+ const cdp=await phone.context().newCDPSession(phone);
+ const fire=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+ await phone.evaluate(()=>scrollTo(0,0));
+ // Let mobile scrolling and the location camera transition settle before a raw CDP gesture.
+ await phone.waitForFunction(()=>scrollY===0&&Math.abs(palaceQA().z+(683-420)*50/147)<1&&palaceQA().zoom>1.05);
+ const pinchStart=await phone.evaluate(()=>palaceQA().zoom);
+ const canvas=await phone.locator('#scene canvas').boundingBox(), y=Math.round(canvas.y+canvas.height*.67);
+ assert.equal(await phone.evaluate(y=>document.elementFromPoint(145,y)?.tagName,y),'CANVAS');
+ await fire('touchStart',[{x:145,y,id:1}]);
+ await phone.waitForFunction(()=>window.testPointers===1);
+ await fire('touchStart',[{x:145,y,id:1},{x:205,y,id:2}]);
+ await phone.waitForFunction(()=>window.testPointers===2);
+ await fire('touchMove',[{x:131,y,id:1},{x:219,y,id:2}]);
+ await fire('touchMove',[{x:112,y,id:1},{x:237,y,id:2}]);
+ await phone.waitForFunction(start=>palaceQA().zoom>start*1.25,pinchStart,{timeout:10000});await fire('touchEnd',[]);
+ assert.deepEqual(errors,[]);console.log('PASS desktop/mobile WebGL, marker & story, timeline playback, guided route, seasons, weather, day/night, wheel/buttons/keyboard/drag/pinch');
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});

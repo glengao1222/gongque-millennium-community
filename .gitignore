@@ -1,0 +1,5 @@
+assets/*.glb
+assets/*.obj
+assets/*.mtl
+assets/daming-fig1.png
+.DS_Store
