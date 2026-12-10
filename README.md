@@ -1,6 +1,18 @@
 # 宫阙千年 · Imperial Palace Atlas
 
+[English](README.en.md)
+
 一部可以走进去的中国宫苑图册。从秦阿房宫到清圆明园，用地图、纪年和三维步行讲述七处宫苑。现在已制作大明宫与故宫，欢迎一起考据、建模和完善导览。
+
+[在线参观](https://glengao1222.github.io/gongque-millennium-community/) · [v0.1.0 社区预览](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.1.0) · [反馈与协作](https://github.com/glengao1222/gongque-millennium-community/issues)
+
+![《宫阙千年》七卷地图和时间轴](docs/media/atlas.jpg)
+
+### 公开版演示
+
+[![养心殿西暖阁，点击打开演示视频](docs/media/yangxin-hall.jpg)](https://github.com/glengao1222/gongque-millennium-community/releases/download/v0.1.0/interior-tour.mp4)
+
+[观看室内导览 MP4](https://github.com/glengao1222/gongque-millennium-community/releases/download/v0.1.0/interior-tour.mp4) · 依次参观太和殿、养心殿和军机处。
 
 | 卷 | 宫苑 | 当前进度 |
 | --- | --- | --- |
@@ -12,7 +24,6 @@
 | 六 | 明清 · 故宫 | 宫城总览、中轴步行、47 个地点与太和殿、养心殿、军机处内景 |
 | 七 | 清 · 圆明园 | 筹备中 |
 
-[在线参观](https://glengao1222.github.io/gongque-millennium-community/) · [反馈与协作](https://github.com/glengao1222/gongque-millennium-community/issues)
 
 ## 在本地参观
 
