@@ -1,6 +1,6 @@
 # 宫阙千年 · Imperial Palace Atlas
 
-[English](README.en.md)
+中文 · [English](#english)
 
 一部可以走进去的中国宫苑图册。从秦阿房宫到清圆明园，用地图、纪年和三维步行讲述七处宫苑。现在已制作大明宫与故宫，欢迎一起考据、建模和完善导览。
 
@@ -8,11 +8,19 @@
 
 ![《宫阙千年》七卷地图和时间轴](docs/media/atlas.jpg)
 
-### 公开版演示
+## 两卷总览 · Palace overviews
 
-[![养心殿西暖阁，点击打开演示视频](docs/media/yangxin-hall.jpg)](https://github.com/glengao1222/gongque-millennium-community/releases/download/v0.1.0/interior-tour.mp4)
+| 大明宫 · Daming Palace | 故宫 · Forbidden City |
+| --- | --- |
+| ![大明宫宫苑总览示意图](docs/media/daming-overview.jpg) | ![故宫宫苑总览示意图](docs/media/forbidden-overview.jpg) |
 
-[观看室内导览 MP4](https://github.com/glengao1222/gongque-millennium-community/releases/download/v0.1.0/interior-tour.mp4) · 依次参观太和殿、养心殿和军机处。
+两张图为宫苑布局示意。宫城内景可在公开作品页交互体验。
+
+## 七秒看三处内景 · Interior tour
+
+[![动画预览，依次进入太和殿、养心殿和军机处](docs/media/interior-preview.gif)](https://glengao1222.github.io/gongque-millennium-community/tour.html)
+
+[播放完整视频](https://glengao1222.github.io/gongque-millennium-community/tour.html) · [下载 MP4](https://github.com/glengao1222/gongque-millennium-community/releases/download/v0.1.0/interior-tour.mp4)
 
 | 卷 | 宫苑 | 当前进度 |
 | --- | --- | --- |
@@ -51,3 +59,39 @@ python3 -m http.server 8178 --bind 127.0.0.1
 - 首页地理底图基于 [Natural Earth](https://www.naturalearthdata.com/) 数据。
 - 大明宫考古底图参考 [何岁利《唐大明宫考古新成果与宫城建筑布局》图一](https://img.dpm.org.cn/Uploads/file/2025/07/17/1752722606mrRKbMRSX218986.pdf#page=8)。
 - 故宫纪年参考 [故宫博物院紫禁城建成六百年专题](https://www.dpm.org.cn/subject_600/index.html)。
+
+<a id="english"></a>
+
+## English
+
+Imperial Palace Atlas is a walkable 3D atlas of seven Chinese palace sites, from the Qin dynasty's Epang Palace to the Qing dynasty's Old Summer Palace. The project brings together geographic maps, historical timelines, and architectural reconstructions.
+
+[Visit the atlas](https://glengao1222.github.io/gongque-millennium-community/) · [Play the interior tour](https://glengao1222.github.io/gongque-millennium-community/tour.html) · [Community Preview v0.1.0](https://github.com/glengao1222/gongque-millennium-community/releases/tag/v0.1.0)
+
+The public preview includes three interactive Forbidden City interior studies: the Hall of Supreme Harmony, the Hall of Mental Cultivation, and the Grand Council Office.
+
+| Volume | Site | Development status |
+| --- | --- | --- |
+| I | Epang Palace, Qin | In preparation |
+| II | Palaces of Chang'an, Western Han | In preparation |
+| III | Daming Palace, Tang | Local development build includes a palace overview and walking routes |
+| IV | Bianjing, Northern Song | Researching the city plan, Imperial Avenue, and Zhou Bridge |
+| V | Lin'an, Southern Song | In preparation |
+| VI | Forbidden City, Ming and Qing | The public version includes interior studies. The local build also includes the central axis and 47 stops |
+| VII | Old Summer Palace, Qing | In preparation |
+
+## Run locally
+
+Start a static server from the repository root:
+
+```sh
+python3 -m http.server 8178 --bind 127.0.0.1
+```
+
+Open [the atlas](http://127.0.0.1:8178/). The map and interior studies run with the assets in this repository. Full exterior scenes require model files with appropriate permissions.
+
+## Contribute
+
+We welcome historical sources, 3D assets, accessibility improvements, and feedback on the tours. For historical corrections, please include the site, claim, and a source. For models, include the period, scale, texture credits, and redistribution terms. For pull requests, include a short test procedure and screenshots where relevant. [Open an issue](https://github.com/glengao1222/gongque-millennium-community/issues/new).
+
+The original source code is available under the [MIT License](LICENSE). External references and third-party components retain their own terms. The interiors are interpretive studies. The geographic base map uses [Natural Earth](https://www.naturalearthdata.com/) data.
